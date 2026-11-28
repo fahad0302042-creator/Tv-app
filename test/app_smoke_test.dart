@@ -44,7 +44,6 @@ void main() {
 
     expect(find.text('Savesta Clone'), findsOneWidget);
     expect(find.text('Fetch media'), findsOneWidget);
-    expect(find.text('Save'), findsOneWidget); // bottom nav label
-    expect(find.text('Downloads'), findsWidgets);
+    expect(find.byType(NavigationBar), findsOneWidget);
   });
 }

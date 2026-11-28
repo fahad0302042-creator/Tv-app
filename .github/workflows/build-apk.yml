@@ -27,7 +27,11 @@ jobs:
           cache: true
 
       - name: Generate Android platform scaffolding
-        run: flutter create --platforms=android --org com.savestaclone --project-name savesta_clone .
+        run: |
+          flutter create --platforms=android --org com.savestaclone --project-name savesta_clone .
+          # flutter create may drop in its default counter-app widget_test.dart,
+          # which references a MyApp this project does not have — remove it.
+          rm -f test/widget_test.dart
         # Generates the gradle wrapper, root build files and launcher icons.
         # Files provided by this repo (AndroidManifest.xml, app/build.gradle,
         # MainActivity.kt) are kept exactly as-is.
