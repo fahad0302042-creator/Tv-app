@@ -75,11 +75,7 @@ Platform detectPlatform(String rawUrl) {
   if (has('instagram.com')) return Platform.instagram;
   if (has('facebook.com') || has('fb.watch') || has('fb.com')) return Platform.facebook;
   if (has('tiktok.com')) return Platform.tiktok; // covers vm./vt. subdomains too
-  if (has('twitter.com') || has('x.com') || has('t.co/')) return Platform.x;
-  if (has('reddit.com') || has('redd.it')) return Platform.reddit;
-  if (has('pinterest.com') || has('pin.it')) return Platform.pinterest;
-  if (has('threads.net') || has('threads.com')) return Platform.threads;
-  if (has('linkedin.com') || has('lnkd.in')) return Platform.linkedin;
+  // NB: must be checked before X — "terabox.com"/"freeterabox.com" contain "x.com".
   if (has('terabox.com') ||
       has('teraboxapp.com') ||
       has('1024tera.com') ||
@@ -88,6 +84,11 @@ Platform detectPlatform(String rawUrl) {
       has('teraboxlink.com')) {
     return Platform.terabox;
   }
+  if (has('twitter.com') || has('x.com') || has('t.co/')) return Platform.x;
+  if (has('reddit.com') || has('redd.it')) return Platform.reddit;
+  if (has('pinterest.com') || has('pin.it')) return Platform.pinterest;
+  if (has('threads.net') || has('threads.com')) return Platform.threads;
+  if (has('linkedin.com') || has('lnkd.in')) return Platform.linkedin;
   if (has('diskwala.com')) return Platform.diskwala;
   if (has('flezen.')) return Platform.flezen;
 
