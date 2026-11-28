@@ -35,15 +35,8 @@ jobs:
       - name: Install dependencies
         run: flutter pub get
 
-      # TEMPORARY diagnostics: log is not downloadable from CI, so echo the
-      # tail of the test log as a GitHub annotation instead.
       - name: Run tests
-        run: |
-          if ! flutter test > /tmp/tests.log 2>&1; then
-            tail -n 120 /tmp/tests.log | tr '\n' '|' | sed 's/%/%25/g;s/::/%3A%3A/g' > /tmp/tail.txt
-            echo "::error title=TEST LOG TAIL::$(cat /tmp/tail.txt)"
-            exit 1
-          fi
+        run: flutter test
 
       - name: Analyze (non-blocking)
         run: flutter analyze
